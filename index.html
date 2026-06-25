@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
+  
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build a CSS Dark Mode Toggle Switch (Source Code)</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --bg:#f3f4f6;--surface:#fff;--text:#111827;--text-muted:#6b7280;
+      --border:#e5e7eb;--primary:#04AA6D;--shadow:rgba(0,0,0,.08);
+      --nav-bg:#ffffff;--code-bg:#f3f4f6;--code-color:#c7254e;
+    }
+    [data-theme="dark"]{
+      --bg:#0f172a;--surface:#1e293b;--text:#f1f5f9;--text-muted:#94a3b8;
+      --border:rgba(255,255,255,.08);--primary:#34d399;--shadow:rgba(0,0,0,.4);
+      --nav-bg:#1a1b26;--code-bg:rgba(255,255,255,.06);--code-color:#7dd3fc;
+    }
+
+    body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;transition:background .35s,color .25s;min-height:100vh;}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px var(--shadow);transition:background .35s,border-color .35s;}
+    .nav-logo{font-size:18px;font-weight:900;color:var(--primary);}
+    .nav-logo span{color:var(--text);}
+    .nav-links{display:flex;gap:4px;align-items:center;}
+    .nav-link{padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text-muted);text-decoration:none;transition:background .15s,color .15s;}
+    .nav-link:hover{background:var(--border);color:var(--text);}
+
+    /* TOGGLE */
+    .toggle-wrap{display:flex;align-items:center;gap:8px;margin-left:12px;}
+    .toggle-label{font-size:12px;font-weight:700;color:var(--text-muted);}
+    .toggle-switch{cursor:pointer;display:inline-flex;align-items:center;}
+    .toggle-switch input{display:none;}
+    .track{width:58px;height:30px;background:#e5e7eb;border-radius:30px;position:relative;transition:background .3s;display:flex;align-items:center;padding:3px;}
+    input:checked+.track{background:#1e293b;}
+    .thumb{width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);position:absolute;left:3px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+    input:checked+.track .thumb{transform:translateX(28px);}
+    .icon{position:absolute;font-size:13px;transition:opacity .2s;}
+    .icon-sun{left:5px;}.icon-moon{right:5px;opacity:0;}
+    input:checked+.track .icon-sun{opacity:0;}
+    input:checked+.track .icon-moon{opacity:1;}
+
+    /* PAGE CONTENT */
+    .page{max-width:760px;margin:0 auto;padding:48px 24px;}
+    .hero{margin-bottom:48px;}
+    .tag{display:inline-block;background:rgba(4,170,109,.12);color:var(--primary);font-size:11px;font-weight:800;padding:5px 14px;border-radius:20px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em;}
+    h1{font-size:clamp(28px,5vw,42px);font-weight:900;line-height:1.1;margin-bottom:14px;}
+    h1 span{color:var(--primary);}
+    .lead{font-size:16px;color:var(--text-muted);line-height:1.8;max-width:560px;}
+
+    .cards-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:40px;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;transition:background .35s,border-color .35s,box-shadow .3s;}
+    .card:hover{box-shadow:0 8px 28px var(--shadow);}
+    .card-icon{font-size:28px;margin-bottom:10px;}
+    .card-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:6px;}
+    .card-text{font-size:13px;color:var(--text-muted);line-height:1.6;}
+
+    .code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:20px;font-family:'Courier New',monospace;font-size:13px;color:var(--code-color);margin-bottom:24px;overflow-x:auto;transition:background .35s;}
+    .section-title{font-size:18px;font-weight:800;color:var(--text);margin-bottom:16px;}
+  </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="Build a CSS Dark Mode Toggle Switch (Source Code)">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/css-dark-mode-toggle.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="Build a CSS Dark Mode Toggle Switch (Source Code)">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/css-dark-mode-toggle.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="Build a CSS Dark Mode Toggle Switch (Source Code)" style="margin: 0; font-size: 13px; font-weight: 600;">📺 Build a CSS Dark Mode Toggle Switch (Source Code)</h1>
+  </div>
+  <div class="cc-actions">
+    <a href="https://codescompiler.com/blog/css-dark-mode-toggle" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="css-dark-mode-toggle.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+  <nav>
+    <div class="nav-logo"><span>Codes</span>Compiler</div>
+    <div class="nav-links">
+      <a class="nav-link" href="#">Home</a>
+      <a class="nav-link" href="#">Tutorial</a>
+      <a class="nav-link" href="#">Posts</a>
+      <div class="toggle-wrap">
+        <span class="toggle-label" id="modeLabel">Light</span>
+        <label class="toggle-switch" for="themeToggle" title="Toggle dark mode">
+          <input type="checkbox" id="themeToggle">
+          <div class="track">
+            <div class="thumb"></div>
+            <span class="icon icon-sun">☀️</span>
+            <span class="icon icon-moon">🌙</span>
+          </div>
+        </label>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page">
+    <section class="hero">
+      <div class="tag">🌙 Dark Mode Demo</div>
+      <h1>Toggle <span>Dark Mode</span><br>with CSS Variables</h1>
+      <p class="lead">Click the toggle in the top-right to switch between light and dark mode. Your preference is saved in localStorage and will persist on next visit.</p>
+    </section>
+
+    <div class="section-title">How it works:</div>
+    <div class="code-block">
+:root { --bg: #fff; --text: #111; }<br>
+[data-theme="dark"] { --bg: #0f172a; --text: #f1f5f9; }<br><br>
+body { background: var(--bg); color: var(--text); }
+    </div>
+
+    <div class="cards-row">
+      <div class="card"><div class="card-icon">⚡</div><div class="card-title">CSS Variables</div><div class="card-text">All colors are defined as variables that change on theme switch.</div></div>
+      <div class="card"><div class="card-icon">💾</div><div class="card-title">localStorage</div><div class="card-text">Your theme preference is remembered across sessions.</div></div>
+      <div class="card"><div class="card-icon">🖥️</div><div class="card-title">OS Detection</div><div class="card-text">Respects prefers-color-scheme on first visit.</div></div>
+      <div class="card"><div class="card-icon">✨</div><div class="card-title">Smooth Transitions</div><div class="card-text">CSS transitions make the theme switch feel fluid and polished.</div></div>
+    </div>
+  </div>
+
+  <script>
+    const toggle=document.getElementById('themeToggle');
+    const root=document.documentElement;
+    const label=document.getElementById('modeLabel');
+
+    function apply(theme){root.setAttribute('data-theme',theme);toggle.checked=theme==='dark';label.textContent=theme==='dark'?'Dark':'Light';localStorage.setItem('cc-demo-theme',theme);}
+
+    // Load saved or OS preference
+    const saved=localStorage.getItem('cc-demo-theme');
+    if(saved)apply(saved);
+    else apply(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+
+    toggle.addEventListener('change',()=>apply(toggle.checked?'dark':'light'));
+  </script>
+
+
+</body></html>
